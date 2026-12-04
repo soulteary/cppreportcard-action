@@ -58,21 +58,20 @@ func Finalize(r *model.Result, baseline map[string]bool) {
 		return
 	}
 	// v1: worst affected-file proportion among completed checks; any error caps at 59.
+	scoreReport(r)
+}
+
+func scoreReport(r *model.Result) {
 	score := 100.0
 	hasError := false
 	for _, c := range r.Checks {
 		if c.Status == "skipped" {
 			continue
 		}
-		affected := map[string]bool{}
-		for _, d := range c.Diagnostics {
-			affected[d.File] = true
-			if d.Severity == "error" {
-				hasError = true
-			}
-		}
+		affected, checkHasError := countAffectedFiles(c.Diagnostics)
+		hasError = hasError || checkHasError
 		if r.Files > 0 {
-			s := 100 * (1 - float64(len(affected))/float64(r.Files))
+			s := 100 * (1 - float64(affected)/float64(r.Files))
 			if s < score {
 				score = s
 			}
@@ -105,4 +104,16 @@ func Finalize(r *model.Result, baseline map[string]bool) {
 	default:
 		r.Grade = "F"
 	}
+}
+
+func countAffectedFiles(diagnostics []model.Diagnostic) (int, bool) {
+	hasError := false
+	affected := map[string]bool{}
+	for _, d := range diagnostics {
+		affected[d.File] = true
+		if d.Severity == "error" {
+			hasError = true
+		}
+	}
+	return len(affected), hasError
 }
