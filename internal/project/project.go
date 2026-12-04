@@ -85,16 +85,9 @@ func LoadCommands(root, path string, exclude []string) ([]Command, error) {
 	if !filepath.IsAbs(path) {
 		path = filepath.Join(root, path)
 	}
-	data, e := os.ReadFile(path)
+	cmds, e := readCompilationDatabase(path)
 	if e != nil {
 		return nil, e
-	}
-	var cmds []Command
-	if e = json.Unmarshal(data, &cmds); e != nil {
-		return nil, e
-	}
-	if len(cmds) == 0 {
-		return nil, fmt.Errorf("empty compilation database")
 	}
 	var out []Command
 	seen := map[string]bool{}
@@ -135,4 +128,19 @@ func LoadCommands(root, path string, exclude []string) ([]Command, error) {
 		return nil, fmt.Errorf("no project compilation units after filtering")
 	}
 	return out, nil
+}
+
+func readCompilationDatabase(path string) ([]Command, error) {
+	data, e := os.ReadFile(path)
+	if e != nil {
+		return nil, e
+	}
+	var cmds []Command
+	if e = json.Unmarshal(data, &cmds); e != nil {
+		return nil, e
+	}
+	if len(cmds) == 0 {
+		return nil, fmt.Errorf("empty compilation database")
+	}
+	return cmds, nil
 }
