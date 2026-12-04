@@ -1,11 +1,11 @@
 # Go Report Card
 
-**Grade: A+** (99.5%)
+**Grade: A+** (100.0%)
 
 | Metric | Value |
 | ------ | ----- |
 | Files | 23 |
-| Issues | 1 |
+| Issues | 0 |
 
 ## Checks
 
@@ -13,17 +13,12 @@
 | ----- | ----- |
 | gofmt | 100% |
 | go_vet | 100% |
-| gocyclo | 95% |
+| gocyclo | 100% |
 | ineffassign | 100% |
 | license | 100% |
 | misspell | 100% |
 
-## Issues
-
-### gocyclo
-
-- `internal/app/app.go`
-  - Line 22: cyclomatic complexity 57 for function Run
+No issues found. Nice work!
 
 ---
 
