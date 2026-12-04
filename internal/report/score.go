@@ -90,19 +90,23 @@ func scoreReport(r *model.Result) {
 			r.Status = "findings"
 		}
 	}
+	r.Grade = reportGrade(score)
+}
+
+func reportGrade(score float64) string {
 	switch {
 	case score >= 95:
-		r.Grade = "A+"
+		return "A+"
 	case score >= 90:
-		r.Grade = "A"
+		return "A"
 	case score >= 80:
-		r.Grade = "B"
+		return "B"
 	case score >= 70:
-		r.Grade = "C"
+		return "C"
 	case score >= 60:
-		r.Grade = "D"
+		return "D"
 	default:
-		r.Grade = "F"
+		return "F"
 	}
 }
 
