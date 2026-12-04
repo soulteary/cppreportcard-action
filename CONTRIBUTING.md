@@ -1,6 +1,6 @@
 # Contributing
 
-Use Go 1.23 or newer. Run `make test`, `gofmt -w cmd internal`, and
+Use Go 1.27.4 or newer. Run `make test`, `gofmt -w cmd internal`, and
 `scripts/integration.sh` before submitting a change. Integration tests require
 clang-format, clang-tidy, Cppcheck, CMake, Make and a C++ compiler.
 
