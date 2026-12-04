@@ -88,7 +88,7 @@ score output. Invalid invocation can fail before any outputs exist.
 
 ## Local CLI
 
-Requires Go 1.23+ to build. The analyzers are separate dependencies; no Go runtime
+Requires Go 1.27.4+ to build. The analyzers are separate dependencies; no Go runtime
 is needed when using a release binary.
 
 ```sh
