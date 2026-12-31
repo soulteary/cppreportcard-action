@@ -64,9 +64,9 @@ jobs:
         with:
           persist-credentials: false
       - name: Grade this project's Go code
-        uses: soulteary/goreportcard-action@9744d0297ca0116cd4ef83e4ff6f3ba42a65a24d # v1.1.7
+        uses: soulteary/goreportcard-action@18997c189c7e1da895bed1277d829bff666d44b8 # v1.1.8
         with:
-          version: v1.1.7
+          version: v1.1.8
           directory: .
           output: .github/goreportcard.svg
           report_output: .github/goreportcard-report.md
